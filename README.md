@@ -6,6 +6,18 @@
 
 **[Download ZIP](../../releases/download/v1.0.0/json-verdict-1.0.0.zip)** &nbsp; · &nbsp; [SHA-256](../../releases/download/v1.0.0/SHA256SUMS.txt) &nbsp; · &nbsp; [Release notes](../../releases/tag/v1.0.0)
 
+## Would this order pass your rule?
+
+An order contains quantities `[2, 0, 4]`. With that array as the data, the rule `data.every(q => Number.isInteger(q) && q > 0)` returns `false`. Changing the zero to 1 makes the same rule pass. This catches a bad row before import.
+
+- **Expense limits** — Test a total at the exact spending limit. A strict ceiling and an inclusive ceiling give different answers there.
+- **Form exports** — Check that every submitted row contains a quantity before sending the file into a report.
+
+> [!TIP]
+> Open [the sample rule](example.json) and compare `< 120` with `<= 120` using the setup below.
+
+Read the returned value as well as the execution status. A rule can run successfully and return `false`. Use only reviewed expressions.
+
 ## A boundary case in one command
 
 Two items cost 60 each. Is their combined price *under* 120?
