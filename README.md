@@ -18,6 +18,18 @@ An order contains quantities `[2, 0, 4]`. With that array as the data, the rule 
 
 Read the returned value as well as the execution status. A rule can run successfully and return `false`. Use only reviewed expressions.
 
+## Catch duplicate seat assignments before printing badges
+
+A chat assistant checking a long seating list can overlook a repeated seat, especially when each individual row looks valid.
+
+**Worked example** — Give the rule a JSON array of three seat codes, `A1`, `A2` and `A1`. For exact string codes, the reviewed expression `new Set(data).size === data.length` should return `false`. Replace the second `A1` with `A3` and rerun. Now it should return `true`. In both runs, check that `ok` is true before reading `result`.
+
+**What you gain** — Reuse the same rule after each update. A duplicate produces a clear failure even when the expression itself runs successfully.
+
+**When to keep it simple** — Use a spreadsheet uniqueness check if you already have one. This expression treats uppercase and lowercase codes as distinct.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## A boundary case in one command
 
 Two items cost 60 each. Is their combined price *under* 120?
