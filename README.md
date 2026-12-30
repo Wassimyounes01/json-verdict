@@ -1,0 +1,49 @@
+![JSON Verdict](assets/cover.svg)
+
+# JSON Verdict
+
+**Test a rule against JSON in a fresh, time-limited JavaScript process.** Feed it a trusted expression and a record. Get back a JSON result you can use in a data pipeline or an agent review.
+
+**[Download ZIP](../../releases/download/v1.0.0/json-verdict-1.0.0.zip)** &nbsp; · &nbsp; [SHA-256](../../releases/download/v1.0.0/SHA256SUMS.txt) &nbsp; · &nbsp; [Release notes](../../releases/tag/v1.0.0)
+
+## A boundary case in one command
+
+Two items cost 60 each. Is their combined price *under* 120?
+
+Use Python 3.11 or newer with a compatible QuickJS NG wheel. Run the following inside a virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python check_js.py < example.json
+```
+
+For PowerShell, use `Get-Content -Raw example.json | python check_js.py`.
+
+```json
+{"ok":true,"result":false}
+```
+
+**The rule ran successfully and the order failed the test.** Change `<` to `<=` in [the example](example.json) and the result becomes true. A successful process exit alone cannot establish that a rule passed.
+
+## Write a rule
+
+```json
+{
+  "data": [{"quantity": 4}, {"quantity": 8}],
+  "expression": "data.every(row => Number.isInteger(row.quantity) && row.quantity > 0)"
+}
+```
+
+Use `data` inside a synchronous expression. Input values enter through JSON parsing. A calculation may return a JSON value. For a pass/fail decision, require both `ok` and `result` to equal true.
+
+| Limit | Value |
+| --- | --- |
+| Input / expression / reply | 64 KiB / 4 KiB / 8 KiB |
+| Engine heap / stack | 8 MiB / 256 KiB |
+| Engine time / process timeout | 200 ms / 3 seconds |
+
+## Operating limits
+
+The child process has no JavaScript bindings for networking, file access or the parent application. Use **reviewed expressions** and ordinary JSON values. QuickJS uses JavaScript numbers. Use integer minor units for prices and keep large identifiers as strings. No operating-system sandbox is provided. Never pass untrusted program text to this utility.
+
+**Test it** with `python -B -m unittest -v`. The suite exercises invalid JSON, time limits, memory limits, missing host globals and a valid false result.

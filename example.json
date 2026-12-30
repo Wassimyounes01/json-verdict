@@ -1,0 +1,13 @@
+{
+  "data": [
+    {
+      "item": "paper",
+      "total": 60
+    },
+    {
+      "item": "ink",
+      "total": 60
+    }
+  ],
+  "expression": "data.reduce((sum, row) => sum + row.total, 0) < 120"
+}
